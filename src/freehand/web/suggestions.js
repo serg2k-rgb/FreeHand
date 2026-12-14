@@ -15,7 +15,9 @@
     && item.turn === view.state?.suggestion_turn && eligible();
   const hide = () => {
     hint.hidden = true;
-    input.placeholder = placeholder;
+    // The saved placeholder is from script load; after a language change restore the empty composer's text in
+    // the language now selected.
+    input.placeholder = window.freehandTranslate?.("Ask anything, or describe a task") || placeholder;
     input.removeAttribute("aria-describedby");
   };
   const display = (result, item = job) => {

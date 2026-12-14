@@ -438,3 +438,18 @@ def test_russian_covers_the_settings_pages_and_shell(client, chrome_page):
     assert "Новый диалог" in shell and "Настройки" in shell
     assert chrome_page.eval("document.querySelector('#input').placeholder") == "Спросите что угодно или опишите задачу"
     assert not chrome_page.exceptions
+
+
+def test_russian_composer_placeholder_survives_a_reload(client, chrome_page):
+    sid = create(client)
+    start(chrome_page, client, sid)
+    chrome_page.eval("void openSettings('appearance')")
+    chrome_page.wait_for("Boolean(document.querySelector('dialog.settings select[aria-label=Language]'))")
+    chrome_page.eval("const lang = document.querySelector('dialog.settings select[aria-label=Language]'); "
+                     "lang.value = 'ru'; lang.dispatchEvent(new Event('change'))")
+    chrome_page.wait_for("document.documentElement.lang === 'ru-RU'")
+    chrome_page.eval("freehandStorage.flush()")
+    chrome_page.navigate(server.address(client.httpd, client.hub))
+    chrome_page.wait_for("document.documentElement.lang === 'ru-RU'")
+    chrome_page.wait_for("document.querySelector('#input').placeholder === 'Спросите что угодно или опишите задачу'")
+    assert not chrome_page.exceptions
