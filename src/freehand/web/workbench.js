@@ -1246,7 +1246,7 @@
             example.hidden = true;
             return;
           }
-          const number = (n) => n.toLocaleString();
+          const number = (n) => n.toLocaleString(document.documentElement.lang || undefined);
           let value;
           if (window > 0) {
             const cap = Math.max(1, window - reserveTokens);
