@@ -987,6 +987,8 @@
     "Previous image": "Предыдущее изображение",
     "Next image": "Следующее изображение",
     "Search models, connections or sources": "Поиск моделей, подключений или источников",
+    "A content filter this repository configures was not run, so this file may not have changed": "Настроенный в этом репозитории фильтр содержимого не запускался, поэтому файл мог не измениться",
+    "not checked": "не проверено",
   };
   window.FREEHAND_RU_PATTERNS = [
     [/^(\d+) models found\.$/, "Найдено моделей: $1."],
@@ -1115,5 +1117,7 @@
     [/^(.+) · The (.+) API$/, "$1 · API $2"],
     [/^(?:The files could not be restored: )?Cannot restore files: nested Git repository at ([\s\S]+)\. The checkpoint does not contain its files or history\. No files were changed; checkpoints were kept\. Restore other files individually or use Git for this repository\.$/, "Не удалось восстановить файлы: вложенный Git-репозиторий в $1. Контрольная точка не содержит его файлов и истории. Файлы не изменялись; контрольные точки сохранены. Восстановите остальные файлы по отдельности или используйте Git для этого репозитория."],
     [/^Freehand runs the official Copilot runtime with its system keychain turned off, so your GitHub sign-in is kept in a file under (.+) instead of the keychain\.$/, "Freehand запускает официальную среду выполнения Copilot с отключённым системным хранилищем ключей, поэтому ваш вход в GitHub хранится в файле в $1, а не в хранилище ключей."],
+    [/^(\d+) conversations? working$/, (m, n) => `${n} ${plural(n, "диалог", "диалога", "диалогов")} ${plural(n, "работает", "работают", "работают")}`],
+    [/^(\d+) conversations? finished since you last looked$/, (m, n) => `${n} ${plural(n, "диалог", "диалога", "диалогов")} ${plural(n, "завершён", "завершены", "завершены")} с прошлого просмотра`],
   ];
 })();
