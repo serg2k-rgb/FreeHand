@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> 🇷🇺 **Это форк Freehand с русским интерфейсом.**
+> [Инструкция и сборка на русском →](README.ru.md) ·
+> [Скачать нашу сборку](https://github.com/serg2k-rgb/FreeHand/releases/latest)
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-header-dark.svg?v=bold-2">
