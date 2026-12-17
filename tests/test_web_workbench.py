@@ -120,6 +120,7 @@ def test_russian_covers_the_shell_and_context_settings(client, chrome_page):
     chrome_page.wait_for("$('settings').textContent === 'Настройки'")
     chrome_page.eval("freehandWorkbench.open('compaction')")
     chrome_page.wait_for("Boolean(document.querySelector('.workbench[data-section=compaction] input'))")
+    chrome_page.wait_for("document.querySelector('dialog.settings .page-head').textContent.includes('Контекст')")
     chrome_page.eval("document.querySelector('.workbench[data-section=compaction] .switch').click()")
     chrome_page.wait_for("[...document.querySelectorAll('.workbench[data-section=compaction] input')]"
                          ".some((input) => input.getAttribute('aria-label') === 'Порог сжатия (токены)')")
